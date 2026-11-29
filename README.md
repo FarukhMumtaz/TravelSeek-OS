@@ -273,24 +273,6 @@ http://localhost:8080
 
 Screenshots are maintained in the `screenshots/` directory to document the application's interface and behavior.
 
-### Homepage
-
-![TravelSeek Homepage](screenshots/homepage/homepage.png)
-
-### Search Results
-
-![TravelSeek Search Results](screenshots/search-results/search-results.png)
-
-### AI Assistant
-
-![TravelSeek AI Assistant](screenshots/ai-assistant/ai-response.png)
-
-### System Monitoring
-
-![TravelSeek System Dashboard](screenshots/system/service-dashboard.png)
-
-*Replace these image paths with the actual screenshot filenames you add to the repository.*
-
 ---
 
 ## 9. Engineering Goals
