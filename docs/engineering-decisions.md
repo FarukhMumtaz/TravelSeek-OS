@@ -1,6 +1,6 @@
 # TravelSeek — Engineering Decisions
 
-This document records the technical choices described in the current project README. It is intended to explain the reasoning behind the design, not to claim that every alternative was benchmarked.
+This document records the technical choices described in the current project. It is intended to explain the reasoning behind the design, not to claim that every alternative was benchmarked.
 
 ## 1. Project scope
 
@@ -87,8 +87,7 @@ TravelSeek is a self-hosted, vertical search engine for travel information about
 **Verify in the implementation:** Document the lock-file location, lock mode, behavior when a lock is already held, and cleanup behavior after failure.
 
 ## 10. Current limitations and future engineering work
-
-The README describes the architecture and main technologies, but it does not provide measured performance or reliability results. Useful next steps include:
+Useful next steps include:
 
 - Add structured logs and clear error messages to each pipeline stage.
 - Validate downloaded documents before indexing them.
