@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TravelSeek</title>
+    <style>
+        :root { --bg: #0f172a; --text: #e2e8f0; --glass: rgba(30, 41, 59, 0.7); --border: rgba(255, 255, 255, 0.1); --accent: #3b82f6; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; background-image: radial-gradient(circle at top right, #1e1b4b, #0f172a); }
+        .container { text-align: center; width: 100%; max-width: 650px; padding: 20px; }
+        h1 { font-size: 4rem; margin: 0 0 10px 0; background: -webkit-linear-gradient(45deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -2px; }
+        p { color: #94a3b8; margin-bottom: 40px; font-size: 1.1rem; }
+        form { position: relative; display: flex; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 18px 25px; border-radius: 50px; border: 1px solid var(--border); background: var(--glass); color: white; font-size: 1.1rem; outline: none; backdrop-filter: blur(10px); transition: 0.3s; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+        input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+        button { padding: 18px 35px; border-radius: 50px; border: none; background: var(--accent); color: white; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #2563eb; transform: translateY(-2px); }
+        .suggestions { position: absolute; top: 65px; left: 0; right: 110px; background: var(--glass); backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid var(--border); display: none; overflow: hidden; text-align: left; z-index: 10; }
+        .suggestion-item { padding: 15px 25px; cursor: pointer; transition: 0.2s; }
+        .suggestion-item:hover { background: rgba(59, 130, 246, 0.2); color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TravelSeek</h1>
+        <p>The AI-augmented search engine for travel in Pakistan.</p>
+        <form action="/cgi-bin/search.cgi" method="GET" id="form">
+            <input type="text" name="q" id="q" placeholder="Search cities, food, or landmarks..." autocomplete="off" required>
+            <div class="suggestions" id="suggestions"></div>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    <script>
+        const q = document.getElementById('q');
+        const sug = document.getElementById('suggestions');
+        q.addEventListener('input', function() {
+            if (this.value.length < 2) { sug.style.display = 'none'; return; }
+            fetch('/cgi-bin/suggest.cgi?q=' + encodeURIComponent(this.value))
+                .then(r => r.json()).then(data => {
+                    sug.innerHTML = '';
+                    if (data.length > 0) {
+                        data.forEach(t => {
+                            let d = document.createElement('div');
+                            d.className = 'suggestion-item'; d.innerText = t;
+                            d.onclick = () => { q.value = t; document.getElementById('form').submit(); };
+                            sug.appendChild(d);
+                        });
+                        sug.style.display = 'block';
+                    } else { sug.style.display = 'none'; }
+                });
+        });
+        document.addEventListener('click', e => { if (e.target !== q) sug.style.display = 'none'; });
+    </script>
+</body>
+</html>
